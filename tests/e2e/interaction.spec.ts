@@ -95,7 +95,7 @@ test.describe('tag filter', () => {
     await page.goto('projects')
     const cards = page.getByRole('article')
     const total = await cards.count()
-    expect(total).toBe(7)
+    expect(total).toBe(8)
 
     await page.getByRole('button', { name: 'vue', exact: true }).click()
     await expect(page).toHaveURL(/tag=vue/)
@@ -116,7 +116,7 @@ test.describe('tag filter', () => {
     const context = await browser.newContext({ javaScriptEnabled: false })
     const page = await context.newPage()
     await page.goto('http://localhost:' + (process.env.PORT || 4173) + (process.env.E2E_BASE || '/') + 'projects')
-    await expect(page.getByRole('article')).toHaveCount(7)
+    await expect(page.getByRole('article')).toHaveCount(8)
     await context.close()
   })
 })
@@ -214,6 +214,12 @@ test.describe('media', () => {
 
   test('perplex-image video loads lazily and has no captions track', async ({ page }) => {
     await page.goto('projects/perplex-image')
+    await expect(page.locator('video')).toHaveAttribute('preload', 'none')
+    await expect(page.locator('video track')).toHaveCount(0)
+  })
+
+  test('ai-flow video loads lazily and has no captions track', async ({ page }) => {
+    await page.goto('projects/ai-flow')
     await expect(page.locator('video')).toHaveAttribute('preload', 'none')
     await expect(page.locator('video track')).toHaveCount(0)
   })

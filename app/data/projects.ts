@@ -166,5 +166,21 @@ export const projects: Project[] = [
       ]
     },
     meta: { year: 2026, type: 'commercial' }
+  },
+  {
+    slug: 'ai-flow',
+    featured: false,
+    order: 12,
+    category: 'ai-workflow',
+    tags: ['ai-workflow'],
+    stack: ['Claude Code plugin', 'Markdown skills'],
+    links: { code: 'https://github.com/makuchpatryk/ai-flow' },
+    detail: true,
+    media: {
+      video: 'videos/ai-flow.mp4',
+      poster: 'images/ai-flow/poster.webp',
+      cover: 'images/ai-flow/cover.webp'
+    },
+    meta: { year: 2026, type: 'personal' }
   }
 ]

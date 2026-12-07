@@ -482,6 +482,28 @@
         "3": "Sekcja kontaktowa z oboma numerami telefonu i adresem e-mail",
         "4": "Ta sama strona w ciemnym motywie"
       }
+    },
+    "ai-flow": {
+      "title": "AI Flow",
+      "summary": "Framework do pracy z agentami AI do kodowania, wydany jako plugin do Claude Code. Daje projektowi powtarzalny cykl od analizy biznesowej do commita i PR, a każdy wynik zapisuje w repo razem z logiem. Wciąż na wczesnym etapie: istnieje dziewięć skilli, reszta cyklu jest dopiero planowana.",
+      "role": "solo: plugin do Claude Code, skille i dokumentacja workflow",
+      "effect": "powtarzalny cykl pracy agenta, w którym każdy etap zostawia plik i log w repo",
+      "duration": "lis–gru 2026",
+      "problem": {
+        "heading": "Praca z agentem nie ma rutyny, a decyzje zostają w czacie",
+        "body": "Bez ustalonego procesu każde zadanie z agentem zaczyna się od zera: zadane pytania, plan i review zależą od promptu, a powody decyzji znikają razem z rozmową."
+      },
+      "solution": {
+        "heading": "Stały cykl, jedno pytanie naraz, wyniki w repo",
+        "body": "Każde zadanie zaczyna się od analizy biznesowej, potem są opcjonalne makiety, analiza techniczna, implementacja, review oraz opcjonalne audyty testów i bezpieczeństwa. Agent zadaje jedno pytanie naraz, a każdy etap zapisuje wynik i log.md w numerowanym folderze zadania w .ai-flow/. Review, testy i bezpieczeństwo odsyłają to, co trzeba poprawić, do planowania, które pisze plan poprawek wykonywany przez implementację. Ostatni etap, commit-pr, trzyma się reguł gita projektu i nigdy nie merguje. Demo to skryptowy pokaz cyklu na przykładowej aplikacji todo, a nie nagranie na żywo."
+      },
+      "architecture": {
+        "body": "Repo nie zawiera kodu uruchomieniowego: to skille w Markdownie (init, docs, biz-analysis, planning, implementation, review, test, security, commit-pr), dokumentacja workflow, specyfikacje budowy samego frameworka i instrukcje podłączania narzędzi pomocniczych. Dziś jest wydawany jako plugin do Claude Code, ale workflow i pliki, które tworzy, nie zależą od agenta. Plik instrukcji agenta tylko wskazuje na .ai-flow/INDEX.md."
+      },
+      "lessons": [
+        "Jedno pytanie naraz, z możliwością cofnięcia odpowiedzi, skraca wywiad i czyni decyzje jawnymi.",
+        "Trzymanie workflow w zwykłych plikach, a nie w funkcjach agenta, pozwala przenieść go do innego agenta bez przeprojektowania."
+      ]
     }
   }
 }

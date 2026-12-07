@@ -482,6 +482,28 @@
         "3": "Contact section with both phone numbers and the e-mail address",
         "4": "The same page in the dark theme"
       }
+    },
+    "ai-flow": {
+      "title": "AI Flow",
+      "summary": "A workflow framework for AI coding agents, shipped as a Claude Code plugin. It gives a project a repeatable cycle from business analysis to commit and PR, and writes every result to the repo next to a log. Still early: nine skills exist, the rest of the flow is planned.",
+      "role": "solo build: Claude Code plugin, skills and workflow docs",
+      "effect": "a repeatable agent cycle where every stage leaves a file and a log in the repo",
+      "duration": "Nov–Dec 2026",
+      "problem": {
+        "heading": "Agent work has no routine, and its decisions stay in the chat",
+        "body": "Without a fixed process, each task with a coding agent starts from scratch: the questions asked, the plan and the review depend on the prompt, and the reasons behind decisions vanish with the conversation."
+      },
+      "solution": {
+        "heading": "A fixed cycle, one question at a time, results kept in the repo",
+        "body": "Each task starts with business analysis, then optional mocks, technical analysis, implementation, review and optional test and security audits. The agent asks one question at a time, and every stage writes its result and a log.md into a numbered task folder under .ai-flow/. Review, tests and security send what must be fixed back to planning, which writes a fix plan that implementation executes. The last stage, commit-pr, follows the project's git rules and never merges. The demo is a scripted walkthrough of the flow on a sample todo app, not a live run."
+      },
+      "architecture": {
+        "body": "The repo has no runtime code: it is Markdown skills (init, docs, biz-analysis, planning, implementation, review, test, security, commit-pr), workflow docs, specs for building the framework itself and instructions for connecting helper tools. Today it ships as a Claude Code plugin, but the workflow and the files it creates do not depend on the agent. The agent's own instruction file only points to .ai-flow/INDEX.md."
+      },
+      "lessons": [
+        "Asking one question at a time, with a way to roll back an answer, keeps the interview short and the decisions explicit.",
+        "Keeping the workflow in plain files instead of agent features lets it move to another agent without redesign."
+      ]
     }
   }
 }
